@@ -71,7 +71,7 @@ nodemon app.js
 
 5. Open in browser:
 
-http://localhost:8080
+http://localhost:8080/listings
 
 
 🎯 Learning Outcomes **
