@@ -5,6 +5,10 @@ require('dotenv').config();
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
+
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
 const path = require("path");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
@@ -19,17 +23,21 @@ const listingRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
+//const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
 
-main()
+const dbUrl = process.env.ATLASDB_URL;
+
+ /*main()
 .then(()=>{
     console.log("connected to DB");
 })
 .catch((err)=>{
     console.log(err);
 });
+*/
+
 async function main() {
-  await mongoose.connect(MONGO_URL);
+  await mongoose.connect(dbUrl);
 }
 
 app.set("view engine","ejs");
@@ -62,7 +70,10 @@ passport.deserializeUser(User.deserializeUser());
 app.use((req,res,next)=>{
     res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");
-    res.locals.currentUser = req.user;
+    res.locals.currentUser = req.user || null;
+
+     console.log("currentUser:", res.locals.currentUser);
+
     next();
 });
 
@@ -79,6 +90,23 @@ app.use((err,req,res,next)=>{
    res.status(statusCode).render("error.ejs",{message});
 });
 
-app.listen(8080,()=>{
-    console.log("Sever is listening to port 8080");
+//app.listen(8080,()=>{
+   //   console.log("Sever is listening to port 8080");
+//});
+
+main()
+.then(() => {
+    console.log("connected to DB");
+
+   const PORT = process.env.PORT || 8080;
+
+app.listen(PORT, () => {
+    console.log(`Server is listening on port ${PORT}`);
 });
+
+})
+.catch((err) => {
+    console.log("Database connection failed:", err);
+});
+
+

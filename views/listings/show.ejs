@@ -15,7 +15,8 @@
         <p class="card-text"><%= listing.country %></p>
        </div>
       </div>
-    <br/>
+</div>
+
 
     <% if(currentUser && listing.owner._id.equals(currentUser._id)) { %>
  <div class="btns">
@@ -26,6 +27,18 @@
     </form>
     </div>
    <% } %> 
+
+    <div class="col-8 offset-3 mt-4">
+    <h4>Where you'll be</h4>
+    <div id="map"></div>
+
+     <script>
+        const listingLocation = "<%= listing.location %>";
+        const listingCountry = "<%= listing.country %>";
+    </script>
+    </div>
+<br/>
+
     <div class="col-8 offset-3">
       <hr/>
       <% if(currentUser) {%>
@@ -76,3 +89,5 @@
     </div>
     </div>
     </div>
+
+  

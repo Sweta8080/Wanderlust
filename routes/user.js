@@ -1,5 +1,5 @@
-const exrpess = require("express");
-const router = exrpess.Router();
+const express = require("express");
+const router = express.Router();
 const User = require("../models/user.js");
 const wrapAsync = require("../utils/wrapAsync.js");
 const passport = require("passport");
@@ -20,7 +20,10 @@ router
 userController.login
 );
 
+router.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 
-router.get("/logout",userController.logout);
+router.get("/logout", userController.logout);
 
 module.exports = router;

@@ -1,4 +1,4 @@
-<style>
+<!--<style>
   .search-btn{
     background-color: #fe424d;
     color: #fff;
@@ -23,38 +23,284 @@
   }
 </style>
 
-<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="/listings">
-      <i class="fa-regular fa-compass"></i>
 
+<style>
+  .search-inp {
+    border-radius: 25px;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    width: 280px;
+}
+
+.search-btn {
+    background-color: #fe424d;
+    color: #fff;
+    border-radius: 25px;
+    padding: 0 1rem;
+    white-space: nowrap;
+}
+</style>
+-->
+<nav class="navbar navbar-expand-md bg-body-light sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand airbnb-brand" href="/listings">
+     <i class="fa-brands fa-airbnb"></i>
+      <span><b>airbnb</b></span>
 </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" >
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
-        <a class="nav-link" href="/listings">Explore</a>
-        </div>
+      
 
-        <div class="navbar-nav ms-auto">
+      <div class="category-nav">
+
+    <a href="/listings">
+        <img src="/images/all.png" alt="All">
+        <small>All</small>
+    </a>
+
+    <a href="/listings">
+        <img src="/images/homes.png" alt="Homes">
+        <small>Homes</small>
+    </a>
+
+    <a href="/listings">
+        <img src="/images/experiences.png" alt="Experiences">
+        <small>Experiences</small>
+    </a>
+
+    <a href="/listings">
+        <img src="/images/services.png" alt="Services">
+        <small>Services</small>
+    </a>
+
+</div>
+
+        <!--<div class="navbar-nav ms-auto">
           <form class="d-flex" role="search">
       <input class="form-control me-2 search-inp" type="search" placeholder="Search destinations" />
       <button class="btn search-btn" type="submit">
         <i class="fa-solid fa-magnifying-glass"></i>Search</button>
     </form>
         </div>
-      <div class="navbar-nav ms-auto">
-        <a class="nav-link" href="listings/new">Airbnb your home</a>
-        <% if(!currentUser){ %>
-        <a class="nav-link" href="/signup"><b>Sign up</b></a>
-        <a class="nav-link" href="/login"><b>Log in</b></a>
-        <% } %>
-         <% if(currentUser){ %>
-        <a class="nav-link" href="/logout"><b>Log out</b></a>
-        <% } %>
-        
-      </div>
+      -->
+
+      
+
+      <div class="right-nav ms-auto">
+
+  <a class="nav-link" href="/listings/new">Become a host</a>
+   <a class="nav-link globe-link" href="#" data-bs-toggle="modal" data-bs-target="#languageModal">
+    <i class="fa-solid fa-globe"></i>
+</a>
+
+  <% if (!currentUser) { %>
+
+    <a class="nav-link" href="/signup">
+      <b>Sign up</b>
+    </a>
+
+    <a class="nav-link" href="/login">
+      <b>Log in</b>
+    </a>
+
+  <% } else { %>
+
+    <a class="nav-link" href="/logout">
+      <b>Log out</b>
+    </a>
+
+  <% } %>
+
+</div>
     </div>
   </div>
 </nav>
+
+<div class="search-row">
+  <div class="search-bar">
+
+    <div class="search-item">
+        <span>Where</span>
+        <small>Search destinations</small>
+    </div>
+
+    <div class="search-item">
+        <span>When</span>
+        <small>Add dates</small>
+    </div>
+
+    <div class="search-item">
+        <span>Who</span>
+        <small>Add guests</small>
+    </div>
+
+    <button class="search-circle">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+
+</div>
+</div>
+
+
+
+<!-- Language & Region Modal -->
+<div class="modal fade" id="languageModal" tabindex="-1" aria-labelledby="languageModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content language-modal">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="languageModalLabel">Language and region</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="language-tabs">
+        <button class="language-tab active" id="languageTab">
+          Language and region
+        </button>
+
+        <button class="language-tab" id="currencyTab">
+          Currency
+        </button>
+      </div>
+
+      <!-- Language Content -->
+      <div class="language-content" id="languageContent">
+
+        <!-- Translation -->
+        <div class="translation-box">
+
+          <div>
+            <div class="translation-title">
+              Translation
+              <i class="fa-solid fa-language"></i>
+            </div>
+
+            <div class="translation-text">
+              Automatically translate descriptions and reviews to English.
+            </div>
+          </div>
+
+          <label class="switch">
+            <input type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+
+        </div>
+
+        <!-- Suggested -->
+        <h3>Suggested languages and regions</h3>
+
+        <div class="suggested-languages">
+
+          <div class="language-option">
+            <strong>English</strong>
+            <span>United States</span>
+          </div>
+
+          <div class="language-option">
+            <strong>English</strong>
+            <span>United Kingdom</span>
+          </div>
+
+          <div class="language-option">
+            <strong>हिन्दी</strong>
+            <span>भारत</span>
+          </div>
+
+          <div class="language-option">
+            <strong>ಕನ್ನಡ</strong>
+            <span>ಭಾರತ</span>
+          </div>
+
+          <div class="language-option">
+            <strong>मराठी</strong>
+            <span>भारत</span>
+          </div>
+
+        </div>
+
+        <!-- Choose Language -->
+        <h3>Choose a language and region</h3>
+
+        <div class="all-languages">
+
+          <button>English</button>
+          <button>Azərbaycan dili</button>
+          <button>Bahasa Indonesia</button>
+          <button>Bosanski</button>
+          <button>Català</button>
+          <button>Dansk</button>
+          <button>Deutsch</button>
+          <button>Español</button>
+          <button>Français</button>
+          <button>Italiano</button>
+          <button>Português</button>
+          <button>हिन्दी</button>
+
+        </div>
+
+      </div>
+
+      <!-- Currency Content -->
+      <div class="currency-content" id="currencyContent">
+
+        <h3>Choose a currency</h3>
+
+        <div class="currency-grid">
+
+          <button>
+            <strong>₹ INR</strong>
+            <span>Indian Rupee</span>
+          </button>
+
+          <button>
+            <strong>$ USD</strong>
+            <span>United States Dollar</span>
+          </button>
+
+          <button>
+            <strong>€ EUR</strong>
+            <span>Euro</span>
+          </button>
+
+          <button>
+            <strong>£ GBP</strong>
+            <span>British Pound</span>
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+    const languageTab = document.getElementById("languageTab");
+    const currencyTab = document.getElementById("currencyTab");
+
+    const languageContent = document.getElementById("languageContent");
+    const currencyContent = document.getElementById("currencyContent");
+
+    languageTab.addEventListener("click", function () {
+
+        languageTab.classList.add("active");
+        currencyTab.classList.remove("active");
+
+        languageContent.style.display = "block";
+        currencyContent.style.display = "none";
+    });
+
+    currencyTab.addEventListener("click", function () {
+
+        currencyTab.classList.add("active");
+        languageTab.classList.remove("active");
+
+        currencyContent.style.display = "block";
+        languageContent.style.display = "none";
+    });
+</script>
